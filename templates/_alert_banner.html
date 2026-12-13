@@ -1,0 +1,21 @@
+{#- Bandeau « Alarme déclenchée », inclus dans toutes les pages connectées.
+    Rempli au chargement grâce à « alert » (app.py, inject_alert), puis mis à jour
+    par alert-banner.js. La zone reste en place : un lecteur d'écran annonce le
+    bandeau quand il y apparaît. Un clic ouvre l'écran Alerte intrusion. -#}
+{% macro banner(text) -%}
+<a class="ringing-banner" href="{{ url_for('alert') }}">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M10.3 3.9 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
+    <path d="M12 9v4.5M12 17h.01"/>
+  </svg>
+  <span class="ringing-text">{{ text }}</span>
+  <svg class="ringing-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+</a>
+{%- endmacro %}
+<div class="ringing" id="ringing" role="alert">
+  {%- if alert and alert.alarm_ringing -%}
+  {{ banner('Alarme déclenchée' ~ (' : ' ~ alert.ringing_reason if alert.ringing_reason else '')) }}
+  {%- endif -%}
+</div>
+<template id="ringing-template">{{ banner('') }}</template>
+{% include "_presence_banner.html" %}

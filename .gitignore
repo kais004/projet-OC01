@@ -1,0 +1,13 @@
+# Identifiants (mot de passe d'application Gmail…) : ne jamais les partager
+.env
+code_arduino/config.h
+
+# Base de données et clé de session, créées au premier lancement
+instance/
+
+# Environnement Python
+.venv/
+__pycache__/
+
+# Fichiers techniques de Claude Code (assistant IA), propres à chaque PC
+.claude/

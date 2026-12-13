@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#A3291F">
+  <title>Alerte intrusion – SafeRoom</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+  <script src="{{ url_for('static', filename='events.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='alert-banner.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='alerte.js') }}" defer></script>
+</head>
+<body{% if status.alarm_ringing %} class="alert-page"{% endif %}>
+  <div class="home">
+
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.5 4.5 5.5v5.6c0 4.7 3.1 8.4 7.5 10.4 4.4-2 7.5-5.7 7.5-10.4V5.5L12 2.5Z"/>
+            <path d="m8.8 11.9 2.3 2.3 4.3-4.5"/>
+          </svg>
+        </div>
+        SafeRoom
+      </div>
+      <a class="pill-button" href="{{ url_for('home') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg>
+        Retour à l'accueil
+      </a>
+    </header>
+
+    <main>
+      {#- Pas de bandeau rouge ici (c'est l'écran de l'alerte), mais le bandeau orange de présence -#}
+      {% include "_presence_banner.html" %}
+
+      <!-- ===== Alerte en cours (l'état est mis à jour par alerte.js avec /status) ===== -->
+      <section class="alert-hero" id="alert-active" aria-labelledby="alert-title"
+               {% if not status.alarm_ringing %}hidden{% endif %}>
+        <div class="alert-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M10.3 3.9 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
+            <path d="M12 9v4.5M12 17h.01"/>
+          </svg>
+        </div>
+        <h1 id="alert-title">Intrusion détectée</h1>
+        <p class="alert-reason" id="alert-reason">{{ status.ringing_reason or "Cause inconnue" }}</p>
+        <p class="alert-time"><span id="alert-time"></span> <span id="alert-since"></span></p>
+        <button type="button" class="alert-stop" id="stop-button">Arrêter l'alarme</button>
+      </section>
+
+      <!-- Après l'arrêt avec le bon PIN -->
+      <section class="alert-hero alert-done" id="alert-stopped" role="status" hidden>
+        <div class="alert-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+        </div>
+        <h1>Alarme arrêtée</h1>
+        <p class="alert-time">Retour à l'accueil dans 3 secondes…</p>
+      </section>
+
+      <!-- Pas d'alerte en cours -->
+      <section class="card alert-none" id="alert-none" aria-labelledby="none-title"
+               {% if status.alarm_ringing %}hidden{% endif %}>
+        <div class="alert-none-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2.5 4.5 5.5v5.6c0 4.7 3.1 8.4 7.5 10.4 4.4-2 7.5-5.7 7.5-10.4V5.5L12 2.5Z"/>
+            <path d="m8.8 11.9 2.3 2.3 4.3-4.5"/>
+          </svg>
+        </div>
+        <h1 id="none-title">Aucune alerte en cours</h1>
+        <p class="alert-last" id="alert-last">Aucune intrusion enregistrée.</p>
+        <a class="submit button-link" href="{{ url_for('home') }}">Retour à l'accueil</a>
+      </section>
+
+      <div class="alert-links">
+        <a class="secondary button-link" href="{{ url_for('history', type='alertes') }}">Voir l'historique</a>
+        <a class="alert-home" id="alert-home" href="{{ url_for('home') }}"
+           {% if not status.alarm_ringing %}hidden{% endif %}>Retour à l'accueil</a>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ===== Arrêt avec le code PIN (POST /alarm/off, comme sur l'accueil) ===== -->
+  <dialog class="pin-dialog" id="pin-dialog" aria-labelledby="pin-title">
+    <form id="pin-form" novalidate>
+      <h2 id="pin-title">Arrêter l'alarme</h2>
+      <p>Saisissez votre code PIN pour arrêter l'alarme.</p>
+      <div class="field">
+        <label for="pin">Code PIN</label>
+        <input type="password" id="pin" inputmode="numeric" autocomplete="off"
+               aria-describedby="pin-error">
+        <p class="field-error" id="pin-error" role="alert"></p>
+      </div>
+      <div class="dialog-buttons">
+        <button type="button" class="secondary" id="pin-cancel">Annuler</button>
+        <button type="submit" class="submit alert-submit" id="pin-submit">Arrêter</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script id="initial-status" type="application/json">{{ status | tojson }}</script>
+</body>
+</html>

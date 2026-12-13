@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F4F6EC">
+  <title>Connexion – SafeRoom</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+  <script src="{{ url_for('static', filename='forms.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='login.js') }}" defer></script>
+</head>
+<body>
+  <main class="login">
+
+    <header class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2.5 4.5 5.5v5.6c0 4.7 3.1 8.4 7.5 10.4 4.4-2 7.5-5.7 7.5-10.4V5.5L12 2.5Z"/>
+          <path d="m8.8 11.9 2.3 2.3 4.3-4.5"/>
+        </svg>
+      </div>
+      <h1>SafeRoom</h1>
+      <p id="subtitle">Connectez-vous pour gérer votre alarme</p>
+    </header>
+
+    <!-- Messages remplis par Flask (error, signup_error, success).
+         Ils sont invisibles quand la balise est vide : ne pas ajouter d'espace
+         ni de retour à la ligne à l'intérieur. -->
+    <p class="success" id="success-message" role="status">{{ success }}</p>
+
+    <!-- ===== Connexion ===== -->
+    <form class="form" id="login-form" action="{{ url_for('login_post') }}" method="post"
+          aria-label="Connexion" tabindex="-1">
+
+      <p class="error" id="login-error" role="alert">{{ error }}</p>
+      {#- Page où revenir après la connexion (par ex. /alerte depuis l'email d'alerte) #}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" value="{{ email }}" placeholder="nom@exemple.com"
+               autocomplete="username" autocapitalize="none" spellcheck="false"
+               required aria-describedby="email-error">
+        <p class="field-error" id="email-error" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="password">Mot de passe</label>
+        <div class="password" data-secret="le mot de passe">
+          <input type="password" id="password" name="password"
+                 autocomplete="current-password" autocapitalize="none" spellcheck="false"
+                 required aria-describedby="password-error">
+        </div>
+        <p class="field-error" id="password-error" aria-live="polite"></p>
+      </div>
+
+      <a class="forgot" href="{{ url_for('forgot_password') }}">Mot de passe oublié ?</a>
+
+      <button type="submit" class="submit" data-loading="Connexion…">Se connecter</button>
+
+      <p class="switch">Pas encore de compte ? <a href="#inscription">S'inscrire</a></p>
+    </form>
+
+    <!-- ===== Inscription =====
+         Les deux champs de confirmation n'ont pas d'attribut « name » :
+         ils ne sont donc pas envoyés au serveur. -->
+    <form class="form" id="signup-form" action="{{ url_for('signup') }}" method="post"
+          aria-label="Inscription" tabindex="-1" hidden>
+
+      <p class="error" id="signup-error" role="alert">{{ signup_error }}</p>
+
+      <div class="field">
+        <label for="signup-name">Nom complet</label>
+        <input type="text" id="signup-name" name="name" value="{{ name }}" autocomplete="name" spellcheck="false"
+               required aria-describedby="signup-name-error">
+        <p class="field-error" id="signup-name-error" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="signup-email">Email</label>
+        <input type="email" id="signup-email" name="email" value="{{ signup_email }}" placeholder="nom@exemple.com"
+               autocomplete="username" autocapitalize="none" spellcheck="false"
+               required aria-describedby="signup-email-error">
+        <p class="field-error" id="signup-email-error" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="signup-password">Mot de passe</label>
+        <div class="password" data-secret="le mot de passe">
+          <input type="password" id="signup-password" name="password"
+                 autocomplete="new-password" autocapitalize="none" spellcheck="false"
+                 required aria-describedby="signup-password-hint signup-password-error">
+        </div>
+        <div class="strength" id="strength">
+          <div class="strength-bars" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p id="strength-text" aria-live="polite"></p>
+        </div>
+        <p class="hint" id="signup-password-hint">8 caractères minimum, avec majuscule, minuscule, chiffre et caractère spécial.</p>
+        <p class="field-error" id="signup-password-error" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="signup-password-confirm">Confirmer le mot de passe</label>
+        <div class="password" data-secret="la confirmation du mot de passe">
+          <input type="password" id="signup-password-confirm"
+                 autocomplete="new-password" autocapitalize="none" spellcheck="false"
+                 required aria-describedby="signup-password-confirm-error">
+        </div>
+        <p class="field-error" id="signup-password-confirm-error" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="signup-pin">Code PIN</label>
+        <div class="password" data-secret="le code PIN">
+          <input type="password" id="signup-pin" name="pin" inputmode="numeric" autocomplete="off"
+                 required aria-describedby="signup-pin-hint signup-pin-error">
+        </div>
+        <p class="hint" id="signup-pin-hint">4 chiffres, pour entrer sans votre badge.</p>
+        <p class="field-error" id="signup-pin-error" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="signup-pin-confirm">Confirmer le code PIN</label>
+        <div class="password" data-secret="la confirmation du code PIN">
+          <input type="password" id="signup-pin-confirm" inputmode="numeric" autocomplete="off"
+                 required aria-describedby="signup-pin-confirm-error">
+        </div>
+        <p class="field-error" id="signup-pin-confirm-error" aria-live="polite"></p>
+      </div>
+
+      <button type="submit" class="submit" data-loading="Création du compte…">Créer un compte</button>
+
+      <p class="switch">Déjà un compte ? <a href="#connexion">Se connecter</a></p>
+    </form>
+
+  </main>
+</body>
+</html>

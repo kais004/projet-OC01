@@ -1,0 +1,379 @@
+/* ---------- Couleurs et réglages ---------- */
+:root {
+  --olive: #6B7F3A;
+  --olive-dark: #5C6E31;      /* bouton et liens : assez foncé pour rester lisible */
+  --olive-darker: #495826;
+  --olive-border: #8A9572;
+  --olive-light: #DDE3CC;
+
+  --background: #F4F6EC;
+  --surface: #FFFFFF;
+  --text: #2A3118;
+  --text-soft: #5D6549;
+
+  --error: #A3291F;
+  --error-background: #FCEDEB;
+  --error-border: #EFC5C0;
+
+  --valid: #2E7D32;
+  --valid-background: #EAF5EA;
+  --valid-border: #BBDDBD;
+
+  --medium: #B7791F;
+
+  --radius: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Page (mobile d'abord) ---------- */
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.login {
+  width: 100%;
+  max-width: 26rem;
+  margin: auto; /* centre, sans couper le contenu sur les petits écrans */
+  padding: 2rem 1.5rem;
+}
+
+/* ---------- Nom de l'application ---------- */
+.brand {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: 0 auto 1rem;
+  border-radius: 22px;
+  background: var(--olive);
+  color: #FFFFFF;
+}
+
+.brand-icon svg {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.brand p {
+  margin: 0.375rem 0 0;
+  color: var(--text-soft);
+}
+
+/* ---------- Messages généraux ---------- */
+.error,
+.success {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid;
+  border-radius: var(--radius);
+  font-size: 0.9375rem;
+}
+
+.error {
+  border-color: var(--error-border);
+  background: var(--error-background);
+  color: var(--error);
+}
+
+.success {
+  border-color: var(--valid-border);
+  background: var(--valid-background);
+  color: var(--valid);
+}
+
+.error:empty,
+.success:empty {
+  display: none;
+}
+
+/* ---------- Formulaires ---------- */
+.form {
+  display: flex;
+  flex-direction: column;
+}
+
+.form:focus {
+  outline: none; /* reçoit le focus après la bascule, pour les lecteurs d'écran */
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.field input {
+  width: 100%;
+  height: 3.25rem;
+  padding: 0 1rem;
+  border: 1px solid var(--olive-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit; /* 16px minimum : évite le zoom automatique sur iPhone */
+}
+
+.field input::placeholder {
+  color: #737A61;
+}
+
+.field input:focus {
+  border-color: var(--olive);
+  outline: 2px solid var(--olive);
+  outline-offset: -1px;
+}
+
+.field input[aria-invalid="true"] {
+  border-color: var(--error);
+  outline-color: var(--error);
+}
+
+.field input[aria-invalid="false"] {
+  border-color: var(--valid);
+  outline-color: var(--valid);
+}
+
+/* La place du message est réservée : son apparition ne décale pas la page
+   (sinon le bouton bougerait au moment où l'on clique dessus) */
+.field-error {
+  min-height: 1.25rem;
+  margin: 0.25rem 0 0.625rem;
+  color: var(--error);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+
+.hint {
+  margin: 0.375rem 0 0;
+  color: var(--text-soft);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+
+/* ---------- Force du mot de passe ---------- */
+.strength {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+
+.strength[data-level=""] {
+  display: none;
+}
+
+.strength p {
+  margin: 0;
+  min-width: 6.5rem;
+  color: var(--text-soft);
+  font-weight: 600;
+}
+
+.strength-bars {
+  display: flex;
+  flex: 1;
+  gap: 0.25rem;
+}
+
+.strength-bars span {
+  flex: 1;
+  height: 0.375rem;
+  border-radius: 1rem;
+  background: var(--olive-light);
+}
+
+.strength[data-level="weak"] span:nth-child(1) {
+  background: var(--error);
+}
+
+.strength[data-level="medium"] span:nth-child(-n+2) {
+  background: var(--medium);
+}
+
+.strength[data-level="strong"] span {
+  background: var(--valid);
+}
+
+/* ---------- Afficher / masquer le mot de passe ---------- */
+.password {
+  position: relative;
+}
+
+.password input {
+  padding-right: 3.5rem;
+}
+
+/* Edge ajoute son propre œil : on le retire pour ne pas en avoir deux */
+.password input::-ms-reveal {
+  display: none;
+}
+
+.toggle {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+
+.toggle:hover {
+  color: var(--olive-darker);
+}
+
+.toggle svg {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.toggle .slash {
+  visibility: hidden;
+}
+
+.toggle.is-visible .slash {
+  visibility: visible;
+}
+
+/* ---------- Liens et boutons ---------- */
+.forgot,
+.switch a {
+  color: var(--olive-dark);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.forgot:hover,
+.switch a:hover {
+  text-decoration: underline;
+}
+
+.forgot {
+  align-self: flex-end;
+  margin-top: -0.375rem;
+  padding: 0.375rem 0;
+  font-size: 0.9375rem;
+}
+
+.switch {
+  margin: 1rem 0 0;
+  color: var(--text-soft);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+.switch a {
+  display: inline-block;
+  padding: 0.375rem 0;
+}
+
+.submit {
+  height: 3.25rem;
+  margin-top: 0.75rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--olive-dark);
+  color: #FFFFFF;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.submit:hover,
+.submit:active {
+  background: var(--olive-darker);
+}
+
+.submit:disabled {
+  background: var(--olive-dark);
+  opacity: 0.7;
+  cursor: default;
+}
+
+.toggle:focus-visible,
+.forgot:focus-visible,
+.switch a:focus-visible,
+.submit:focus-visible {
+  outline: 2px solid var(--olive-darker);
+  outline-offset: 2px;
+}
+
+.forgot:focus-visible,
+.switch a:focus-visible {
+  border-radius: 6px;
+}
+
+/* ---------- Mot de passe oublié / nouveau mot de passe ---------- */
+.form-intro {
+  margin: 0 0 1rem;
+  color: var(--text-soft);
+}
+
+/* Lien présenté comme le bouton principal */
+.button-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+/* ---------- Tablette et ordinateur : le formulaire devient une carte ---------- */
+@media (min-width: 40rem) {
+  .login {
+    max-width: 30rem;
+  }
+
+  .form {
+    padding: 2rem;
+    border-radius: 24px;
+    background: var(--surface);
+    box-shadow: 0 12px 32px rgb(73 88 38 / 0.1);
+  }
+}

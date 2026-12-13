@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F4F6EC">
+  <title>Paramètres – SafeRoom</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+  <script src="{{ url_for('static', filename='alert-banner.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='parametres.js') }}" defer></script>
+</head>
+<body>
+  <div class="home">
+
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.5 4.5 5.5v5.6c0 4.7 3.1 8.4 7.5 10.4 4.4-2 7.5-5.7 7.5-10.4V5.5L12 2.5Z"/>
+            <path d="m8.8 11.9 2.3 2.3 4.3-4.5"/>
+          </svg>
+        </div>
+        SafeRoom
+      </div>
+      <a class="pill-button" href="{{ url_for('home') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg>
+        Retour à l'accueil
+      </a>
+    </header>
+
+    <main>
+      {% include "_alert_banner.html" %}
+
+      <div class="greeting">
+        <h1>Paramètres</h1>
+      </div>
+
+      <!-- ===== Mon badge (rempli par parametres.js) ===== -->
+      <section class="card settings-card" aria-labelledby="badge-title">
+        <h2 id="badge-title" class="card-label">Mon badge</h2>
+
+        <p class="badge-none" id="badge-none" hidden>Aucun badge associé</p>
+        <div class="badge-info" id="badge-info" hidden>
+          <p class="badge-uid" id="badge-uid"></p>
+          <p class="badge-state" id="badge-state"><span class="dot" aria-hidden="true"></span><span id="badge-state-text"></span></p>
+          <p class="badge-date" id="badge-date"></p>
+        </div>
+
+        <!-- Mode enregistrement d'un nouveau badge -->
+        <div class="enroll" id="enroll" role="status" hidden>
+          <div class="enroll-waiting" id="enroll-waiting">
+            <span class="enroll-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="11" height="12" rx="2"/><path d="M18 9a4.5 4.5 0 0 1 0 6M20.5 6.5a8 8 0 0 1 0 11"/></svg>
+            </span>
+            <div>
+              <p class="enroll-text">Passez le nouveau badge devant le lecteur…</p>
+              <p class="enroll-countdown"><span id="enroll-seconds">30</span> s restantes</p>
+            </div>
+          </div>
+          <div class="enroll-bar" aria-hidden="true"><span id="enroll-bar"></span></div>
+        </div>
+        <p class="enroll-result" id="enroll-result" role="status"></p>
+
+        <div class="settings-buttons" id="badge-buttons">
+          <button type="button" class="secondary" id="toggle-button" hidden>Désactiver le badge</button>
+          <button type="button" class="submit" id="enroll-button">Associer un nouveau badge</button>
+        </div>
+      </section>
+
+      <!-- ===== Notifications du navigateur ===== -->
+      <section class="card settings-card" aria-labelledby="notify-title">
+        <h2 id="notify-title" class="card-label">Notifications</h2>
+        <p class="notify-state" id="notify-state" role="status">Recevez une notification du navigateur en cas d'intrusion ou de présence suspecte.</p>
+        <button type="button" class="submit" id="notify-button" hidden>Activer les notifications</button>
+      </section>
+
+      <!-- ===== Présence devant la porte ===== -->
+      <section class="card settings-card" aria-labelledby="presence-title">
+        <h2 id="presence-title" class="card-label">Présence devant la porte</h2>
+        <form id="presence-form" novalidate>
+          <div class="field">
+            <label for="presence-seconds">Durée avant notification</label>
+            <div class="input-unit">
+              <input type="number" id="presence-seconds" name="seconds" inputmode="numeric"
+                     min="{{ presence_min }}" max="{{ presence_max }}" step="1" required
+                     value="{{ presence_limit }}" aria-describedby="presence-hint presence-error">
+              <span aria-hidden="true">secondes</span>
+            </div>
+            <p class="hint" id="presence-hint">Entre {{ presence_min }} et {{ presence_max }} secondes. Si quelqu'un reste devant la porte plus longtemps, vous êtes notifié.</p>
+            <p class="field-error" id="presence-error" aria-live="polite"></p>
+          </div>
+          <button type="submit" class="submit" id="presence-submit">Enregistrer</button>
+        </form>
+      </section>
+    </main>
+
+  </div>
+
+  <!-- ===== Confirmation avec le code PIN (texte rempli selon l'action) ===== -->
+  <dialog class="pin-dialog" id="pin-dialog" aria-labelledby="pin-title" aria-describedby="pin-text">
+    <form id="pin-form" novalidate>
+      <h2 id="pin-title"></h2>
+      <p id="pin-text"></p>
+      <div class="field">
+        <label for="pin">Code PIN</label>
+        <input type="password" id="pin" inputmode="numeric" autocomplete="off" aria-describedby="pin-error">
+        <p class="field-error" id="pin-error" role="alert"></p>
+      </div>
+      <div class="dialog-buttons">
+        <button type="button" class="secondary" id="pin-cancel">Annuler</button>
+        <button type="submit" class="submit" id="pin-submit"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <p class="toast" id="toast" role="status"></p>
+
+  <script id="initial-status" type="application/json">{{ badge_status | tojson }}</script>
+  <script id="limits" type="application/json">{{ {'min': presence_min, 'max': presence_max} | tojson }}</script>
+</body>
+</html>

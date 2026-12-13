@@ -1,0 +1,1105 @@
+/* Écran d'accueil. À charger après login.css, qui fournit les couleurs (:root),
+   la page, les champs (.field), les boutons (.submit) et l'icône (.brand-icon). */
+
+.home {
+  width: 100%;
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 2.5rem;
+}
+
+/* ---------- En-tête ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.topbar-brand .brand-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0;
+  border-radius: 12px;
+}
+
+.topbar-brand .brand-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.logout,
+.pill-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 2.75rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--olive-border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.logout:hover,
+.pill-button:hover {
+  border-color: var(--olive-dark);
+}
+
+.logout svg,
+.pill-button svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.greeting {
+  margin: 1.75rem 0 1.25rem;
+}
+
+.greeting h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.greeting .intro {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ---------- Alarme déclenchée ---------- */
+.ringing-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--error);
+  color: #FFFFFF;
+  font-weight: 700;
+  line-height: 1.35;
+  animation: ringing-pulse 1.6s ease-in-out infinite;
+}
+
+.ringing-banner svg {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  stroke-width: 2;
+}
+
+/* Le bandeau est un lien vers l'écran Alerte */
+a.ringing-banner {
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+a.ringing-banner:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+.ringing-banner .ringing-text {
+  flex: 1;
+}
+
+.ringing-banner .ringing-arrow {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@keyframes ringing-pulse {
+  50% {
+    box-shadow: 0 0 0 6px rgb(163 41 31 / 0.25);
+  }
+}
+
+/* ---------- Présence suspecte (bandeau orange) ---------- */
+.presence-banner {
+  display: flex;
+  align-items: stretch;
+  margin: 1.25rem 0 0;
+  border-radius: var(--radius);
+  background: #9C5A0A; /* orange foncé : texte blanc bien lisible */
+  color: #FFFFFF;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.presence-link {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 0 0.875rem 1.25rem;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.presence-link svg {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  stroke-width: 2;
+}
+
+.presence-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  border: 0;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: transparent;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+.presence-close svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  stroke-width: 2;
+}
+
+.presence-close:hover {
+  background: rgb(0 0 0 / 0.12);
+}
+
+.presence-link:focus-visible,
+.presence-close:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* ---------- Pastilles de couleur ---------- */
+.dot {
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--text-soft);
+}
+
+.board {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--olive-light);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-soft);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.board[data-connected="true"] .dot {
+  background: var(--valid);
+}
+
+.board[data-connected="false"] .dot {
+  background: var(--error);
+}
+
+/* Porte simulée (accueil) */
+.door-pill svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.door-pill[data-open="true"] {
+  border-color: var(--valid-border);
+  background: var(--valid-background);
+  color: var(--valid);
+}
+
+/* ---------- Cartes ---------- */
+.card {
+  padding: 1.5rem;
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: 0 12px 32px rgb(73 88 38 / 0.08);
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.card .card-label {
+  color: var(--text-soft);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ---------- État de l'alarme ---------- */
+.alarm-state {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin: 0.75rem 0 0.25rem;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.alarm-state .dot {
+  width: 1rem;
+  height: 1rem;
+}
+
+.alarm[data-active="true"] .dot {
+  background: var(--error);
+  box-shadow: 0 0 0 6px rgb(163 41 31 / 0.15);
+}
+
+.alarm[data-active="false"] .dot {
+  background: var(--valid);
+  box-shadow: 0 0 0 6px rgb(46 125 50 / 0.15);
+}
+
+.alarm-description {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+.alarm .submit {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+/* ---------- Entrée sans badge ---------- */
+.entry-form {
+  margin-top: 1.5rem;
+}
+
+.field .pin-input { /* plus précis que « .field input » de login.css */
+  font-size: 1.5rem;
+  letter-spacing: 0.5em;
+  text-indent: 0.5em; /* compense l'espace ajouté après le dernier chiffre : reste centré */
+  text-align: center;
+}
+
+.entry-done {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--valid-border);
+  border-radius: var(--radius);
+  background: var(--valid-background);
+  color: var(--valid);
+  font-weight: 600;
+}
+
+.entry-done p {
+  margin: 0;
+}
+
+.entry-done .entry-redirect {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+/* Porte qui s'ouvre (écran Entrée sans badge) */
+.door {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.door-frame {
+  position: relative;
+  flex: none;
+  width: 3rem;
+  height: 4.25rem;
+  border: 3px solid var(--olive-darker);
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  background: #FFF4CC; /* lumière de la pièce, visible quand la porte s'ouvre */
+  perspective: 12rem;
+}
+
+.door-leaf {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px 2px 0 0;
+  background: var(--olive);
+  transform-origin: left center;
+  animation: door-open 0.9s ease-out 0.2s forwards;
+}
+
+.door-leaf::after { /* poignée */
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0.4rem;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: var(--background);
+}
+
+@keyframes door-open {
+  to {
+    transform: rotateY(-70deg);
+  }
+}
+
+.entry-done .door-label {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+/* ---------- Historique ---------- */
+.filters {
+  display: grid;
+  gap: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.chips legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  color: var(--text-soft);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.chips label {
+  position: relative;
+}
+
+/* Le vrai bouton radio reste cliquable et accessible au clavier, mais invisible */
+.chips input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chips span {
+  display: inline-flex;
+  align-items: center;
+  height: 2.5rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--olive-border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chips input:checked + span {
+  border-color: var(--olive-dark);
+  background: var(--olive-dark);
+  color: #FFFFFF;
+}
+
+.chips input:focus-visible + span {
+  outline: 2px solid var(--olive-darker);
+  outline-offset: 2px;
+}
+
+.day + .day {
+  margin-top: 1.25rem;
+}
+
+.card .day-title { /* plus précis que « .card h2 » */
+  margin: 0 0 0.25rem;
+  color: var(--text-soft);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.event-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 12px;
+  background: var(--olive-light);
+  color: var(--olive-darker);
+}
+
+.event-icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Alertes mises en évidence : intrusion en rouge, présence suspecte en orange */
+.history-list [data-type="intrusion"],
+.history-list [data-type="suspicious_presence"] {
+  margin: 0.25rem -0.75rem;
+  padding: 0.75rem;
+  border-radius: 14px;
+}
+
+.history-list [data-type="intrusion"] {
+  background: var(--error-background);
+}
+
+.history-list [data-type="intrusion"] .event-icon {
+  background: var(--error);
+  color: #FFFFFF;
+}
+
+.history-list [data-type="intrusion"] .event-label {
+  color: var(--error);
+}
+
+.history-list [data-type="suspicious_presence"] {
+  background: #FDF3E3;
+}
+
+.history-list [data-type="suspicious_presence"] .event-icon {
+  background: var(--medium);
+  color: #FFFFFF;
+}
+
+.history-list [data-type="suspicious_presence"] .event-label {
+  color: #8A5A12;
+}
+
+/* Pas de trait de séparation autour d'une ligne colorée */
+.history-list li[data-type="intrusion"],
+.history-list li[data-type="suspicious_presence"],
+.history-list li[data-type="intrusion"] + li,
+.history-list li[data-type="suspicious_presence"] + li {
+  border-top-color: transparent;
+}
+
+.history-message {
+  margin: 0.75rem 0;
+  color: var(--text-soft);
+  text-align: center;
+}
+
+.history-message:empty {
+  display: none;
+}
+
+.more-button {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+/* ---------- Paramètres ---------- */
+.settings-card + .settings-card {
+  margin-top: 1rem;
+}
+
+.badge-none {
+  margin: 0.75rem 0 0;
+  color: var(--text-soft);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.badge-uid {
+  margin: 0.75rem 0 0.375rem;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.badge-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.badge-state[data-active="true"] .dot {
+  background: var(--valid);
+}
+
+.badge-state[data-active="false"] {
+  color: var(--error);
+}
+
+.badge-state[data-active="false"] .dot {
+  background: var(--error);
+}
+
+.badge-date {
+  margin: 0.25rem 0 0;
+  color: var(--text-soft);
+  font-size: 0.875rem;
+}
+
+.settings-buttons {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+/* Mode enregistrement */
+.enroll {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border-radius: var(--radius);
+  background: var(--valid-background);
+}
+
+.enroll-waiting {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.enroll-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 14px;
+  background: var(--olive-dark);
+  color: #FFFFFF;
+  animation: enroll-pulse 1.4s ease-in-out infinite;
+}
+
+.enroll-icon svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+@keyframes enroll-pulse {
+  50% {
+    box-shadow: 0 0 0 8px rgb(92 110 49 / 0.2);
+  }
+}
+
+.enroll-text {
+  margin: 0;
+  font-weight: 700;
+}
+
+.enroll-countdown {
+  margin: 0.125rem 0 0;
+  color: var(--text-soft);
+  font-size: 0.875rem;
+}
+
+.enroll-bar {
+  height: 0.375rem;
+  margin-top: 0.875rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--olive-light);
+}
+
+.enroll-bar span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 1rem;
+  background: var(--olive-dark);
+}
+
+.enroll-result {
+  margin: 1.25rem 0 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid;
+  border-radius: var(--radius);
+  font-weight: 700;
+}
+
+.enroll-result:empty {
+  display: none;
+}
+
+.enroll-result[data-kind="success"] {
+  border-color: var(--valid-border);
+  background: var(--valid-background);
+  color: var(--valid);
+}
+
+.enroll-result[data-kind="error"] {
+  border-color: var(--error-border);
+  background: var(--error-background);
+  color: var(--error);
+}
+
+.settings-card form {
+  margin-top: 0.75rem;
+}
+
+.settings-card form .submit {
+  width: 100%;
+}
+
+/* Champ avec unité (« secondes ») */
+.input-unit {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.field .input-unit input {
+  width: 8rem;
+}
+
+.input-unit span {
+  color: var(--text-soft);
+}
+
+/* ---------- Écran Alerte intrusion ---------- */
+.alert-page {
+  background: #FBEDEA; /* pendant une alerte, le rouge domine */
+}
+
+.alert-hero {
+  margin-top: 1.5rem;
+  padding: 2rem 1.5rem;
+  border-radius: 24px;
+  background: var(--error);
+  color: #FFFFFF;
+  text-align: center;
+  box-shadow: 0 16px 40px rgb(163 41 31 / 0.3);
+}
+
+.alert-icon {
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  margin: 0 auto 1.25rem;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: var(--error);
+  animation: alert-pulse 1.4s ease-in-out infinite;
+}
+
+.alert-icon svg {
+  width: 3rem;
+  height: 3rem;
+  stroke-width: 2;
+}
+
+@keyframes alert-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgb(255 255 255 / 0.55);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 16px rgb(255 255 255 / 0);
+    transform: scale(1.06);
+  }
+}
+
+.alert-hero h1 {
+  margin: 0;
+  font-size: 1.875rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.alert-reason {
+  margin: 0.75rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.alert-time {
+  margin: 0.375rem 0 0;
+  opacity: 0.9;
+}
+
+/* Bouton principal : blanc sur rouge, bien visible */
+.alert-stop {
+  width: 100%;
+  height: 3.5rem;
+  margin-top: 1.75rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: #FFFFFF;
+  color: var(--error);
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.alert-stop:hover {
+  background: #FFF4F2;
+}
+
+.alert-stop:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 3px;
+}
+
+.alert-done {
+  background: var(--valid);
+  box-shadow: 0 16px 40px rgb(46 125 50 / 0.3);
+}
+
+.alert-done .alert-icon {
+  color: var(--valid);
+  animation: none;
+}
+
+.alert-none {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.alert-none-icon {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: var(--valid-background);
+  color: var(--valid);
+}
+
+.alert-none-icon svg {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.alert-none h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.alert-last {
+  margin: 0.5rem 0 1.5rem;
+  color: var(--text-soft);
+}
+
+.alert-links {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.alert-home {
+  padding: 0.5rem;
+  color: var(--olive-dark);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.alert-home:hover {
+  text-decoration: underline;
+}
+
+.alert-submit {
+  background: var(--error);
+}
+
+.alert-submit:hover,
+.alert-submit:active {
+  background: #8A2219;
+}
+
+/* Paramètres : notifications du navigateur */
+.notify-state {
+  margin: 0.75rem 0 0;
+  color: var(--text-soft);
+}
+
+.notify-state + .submit {
+  width: 100%;
+  margin-top: 1.25rem;
+}
+
+/* ---------- Navigation ---------- */
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.shortcuts a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 0.375rem;
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgb(73 88 38 / 0.06);
+}
+
+.shortcuts a:hover {
+  color: var(--olive-darker);
+}
+
+.shortcut-icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 14px;
+  background: var(--olive-light);
+  color: var(--olive-darker);
+}
+
+.shortcut-icon svg {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+/* ---------- Derniers événements ---------- */
+.card-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.card-header a {
+  color: var(--olive-dark);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.card-header a:hover {
+  text-decoration: underline;
+}
+
+.event-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.event-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+}
+
+.event-list li + li {
+  border-top: 1px solid #ECEFE3;
+}
+
+.event-list .dot {
+  background: var(--olive);
+}
+
+.event-list [data-type="intrusion"] .dot {
+  background: var(--error);
+}
+
+.event-list [data-type="suspicious_presence"] .dot {
+  background: var(--medium);
+}
+
+.event-list [data-type="alarm_on"] .dot,
+.event-list [data-type="alarm_off"] .dot {
+  background: var(--text-soft);
+}
+
+.event-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.event-label {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.event-detail {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.8125rem;
+}
+
+.event-list time {
+  color: var(--text-soft);
+  white-space: nowrap;
+  font-size: 0.8125rem;
+  text-align: right;
+}
+
+.event-empty {
+  margin: 0.5rem 0 0;
+  color: var(--text-soft);
+}
+
+/* ---------- Fenêtre du code PIN ---------- */
+.pin-dialog {
+  width: min(100% - 2rem, 22rem);
+  padding: 1.5rem;
+  border: 0;
+  border-radius: 24px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 24px 48px rgb(42 49 24 / 0.25);
+}
+
+.pin-dialog::backdrop {
+  background: rgb(42 49 24 / 0.45);
+}
+
+.pin-dialog h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+}
+
+.pin-dialog p:not(.field-error) {
+  margin: 0 0 1.25rem;
+  color: var(--text-soft);
+}
+
+.pin-dialog .field-error {
+  min-height: 2.5rem; /* deux lignes : le message de blocage est plus long */
+}
+
+.dialog-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.dialog-buttons .submit {
+  margin-top: 0;
+}
+
+.secondary {
+  height: 3.25rem;
+  border: 1px solid var(--olive-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.secondary:hover {
+  border-color: var(--olive-dark);
+}
+
+/* ---------- Confirmation ---------- */
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  max-width: calc(100% - 2rem);
+  margin: 0;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--text);
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: 0 12px 32px rgb(42 49 24 / 0.25);
+  opacity: 0;
+  transform: translate(-50%, 0.5rem);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.toast.is-error {
+  background: var(--error);
+}
+
+/* ---------- Focus clavier ---------- */
+.logout:focus-visible,
+.pill-button:focus-visible,
+.shortcuts a:focus-visible,
+.card-header a:focus-visible,
+.secondary:focus-visible {
+  outline: 2px solid var(--olive-darker);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    transition: none;
+  }
+
+  .door-leaf {
+    animation: none;
+    transform: rotateY(-70deg);
+  }
+
+  .ringing-banner,
+  .enroll-icon,
+  .alert-icon {
+    animation: none;
+  }
+}
+
+/* ---------- Tablette et ordinateur ---------- */
+@media (min-width: 40rem) {
+  .home {
+    padding-top: 1.5rem;
+  }
+
+  .greeting {
+    margin-top: 2.5rem;
+  }
+
+  .card {
+    padding: 2rem;
+  }
+}
